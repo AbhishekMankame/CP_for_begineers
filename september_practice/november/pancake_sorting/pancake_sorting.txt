@@ -1,0 +1,20 @@
+## Pancake Sorting
+Pancake sorting is a classic problem where you sort a stack of items (origin ally pancakes of different sizes) using only one operation: flip.
+You slide a spatula under the stack at any position and reverse everything above it. The goal is to end up with the largest pancake at the botton and the smallest on top, using as few flip as possible.
+
+### How a simple algorithm works
+1. Find the largest unsorted pancake.
+2. Flip the stack at the pancake, which brings to the top.
+3. Flip the whole unsorted portion, which sends it to the bottom.
+4. Now that pancake is in place. Repeat for the remaining unsorted part.
+
+#### Example with [3, 1, 4, 2] (top to bottom, sorted order should be [1, 2, 3, 4]):
+- Largest is 4 at position 3. Flip the top 3: [4, 1, 3, 2]
+- Flip all 4: [2, 3, 1, 4] (4 is now fixed at the bottom)
+- Largest of the rest is 3 at position 2. Flip top 2: [3, 2, 1, 4]
+- Flip top 3: [1, 2, 3, 4] Done.
+
+#### Complexity:
+- This approach uses at most about 2n − 3 flips, and takes O(n²) time overall, since finding the max and reversing a prefix each cost O(n).
+- The minimum number of flips needed in the worst case is the "pancake number" P(n). Known bounds are roughly between 15n/14 and 18n/11 flips.
+- Finding the optimal flip sequence for a given stack is NP-hard.
